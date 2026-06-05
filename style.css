@@ -1,0 +1,211 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+body {
+    background-color: #05050a;
+    color: #00ffcc;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 850px;
+    background: #0d0d1a;
+    border: 3px solid #ff0055;
+    border-radius: 4px;
+    padding: 40px;
+    box-shadow: 0 0 20px #ff0055, inset 0 0 15px rgba(255, 0, 85, 0.3);
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 2.2rem;
+    font-weight: 900;
+    text-shadow: 0 0 8px #00ffcc;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+header p {
+    color: #ff0055;
+    font-size: 0.95rem;
+    font-weight: bold;
+}
+
+/* Recording Console Styling Elements */
+.recording-console {
+    background: #14142b;
+    border: 2px dashed #ff0055;
+    padding: 15px;
+    margin-bottom: 35px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    border-radius: 6px;
+}
+
+.console-btn {
+    background: transparent;
+    border: 2px solid #00ffcc;
+    color: #00ffcc;
+    padding: 10px 16px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 0.9rem;
+    border-radius: 4px;
+    transition: all 0.2s;
+}
+
+.console-btn:hover:not(:disabled) {
+    background: #00ffcc;
+    color: #05050a;
+    box-shadow: 0 0 8px #00ffcc;
+}
+
+.console-btn:disabled {
+    border-color: #334155;
+    color: #334155;
+    cursor: not-allowed;
+}
+
+#status-indicator {
+    font-weight: bold;
+    font-size: 0.9rem;
+    padding: 4px 10px;
+    border-radius: 4px;
+    text-transform: uppercase;
+}
+
+.status-idle { color: #64748b; }
+.status-recording { color: #ef4444; animation: flash 1s infinite alternate; }
+.status-playing { color: #3b82f6; }
+
+.pad-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+@media (max-width: 600px) {
+    .pad-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.sound-pad {
+    background: #14142b;
+    border: 2px solid #00ffcc;
+    padding: 20px 10px;
+    border-radius: 8px;
+    text-align: center;
+    cursor: pointer;
+    position: relative;
+    user-select: none;
+    transition: all 0.08s ease;
+    box-shadow: 0 4px 0 #00aa88;
+}
+
+.sound-pad:hover {
+    background: #1c1c3a;
+}
+
+.sound-pad.playing {
+    transform: scale(0.95) translateY(4px);
+    box-shadow: 0 0 15px #00ffcc;
+    background: #00ffcc;
+    color: #05050a;
+}
+
+/* Loop Active Dynamic Configuration Style rules */
+.sound-pad.looping {
+    border-color: #ff0055;
+    box-shadow: 0 4px 0 #cc0044;
+    animation: pulse border 2s infinite;
+}
+
+.sound-pad.looping .loop-badge {
+    background: #ff0055;
+    color: white;
+}
+
+kbd {
+    display: block;
+    font-size: 1.8rem;
+    font-weight: bold;
+    border: 2px solid #00ffcc;
+    width: 45px;
+    margin: 0 auto 10px auto;
+    border-radius: 4px;
+}
+
+.sound-pad.playing kbd {
+    color: #05050a;
+    border-color: #05050a;
+}
+
+.sound-name {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    font-weight: bold;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.loop-badge {
+    font-size: 0.65rem;
+    background: #242447;
+    color: #94a3b8;
+    padding: 2px 6px;
+    border-radius: 4px;
+    text-transform: uppercase;
+}
+
+.visualizer-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 12px;
+    height: 60px;
+}
+
+.bar {
+    width: 25px;
+    height: 5px;
+    background-color: #ff0055;
+    border-radius: 3px;
+    transition: height 0.15s ease;
+}
+
+.visualizer-container.active .bar {
+    animation: bounce 0.4s ease infinite alternate;
+}
+
+.visualizer-container.active .bar:nth-child(2) { animation-delay: 0.1s; }
+.visualizer-container.active .bar:nth-child(3) { animation-delay: 0.2s; }
+.visualizer-container.active .bar:nth-child(4) { animation-delay: 0.05s; }
+.visualizer-container.active .bar:nth-child(5) { animation-delay: 0.15s; }
+
+@keyframes bounce {
+    0% { height: 5px; background-color: #ff0055; }
+    100% { height: 60px; background-color: #00ffcc; box-shadow: 0 0 10px #00ffcc; }
+}
+
+@keyframes flash {
+    0% { opacity: 0.4; }
+    100% { opacity: 1; }
+}

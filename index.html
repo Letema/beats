@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Rhythm Soundboard & Recorder</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Rhythm Studio Machine</h1>
+            <p>Click pads to play. <strong>Double-Click</strong> to Loop. Record your jam below!</p>
+        </header>
+
+        <!-- New Interactive Recording Console Panel -->
+        <div class="recording-console">
+            <button id="record-btn" class="console-btn">🔴 Start Recording</button>
+            <button id="stop-btn" class="console-btn" disabled>⏹️ Stop</button>
+            <button id="playback-btn" class="console-btn" disabled>▶️ Play Recording</button>
+            <span id="status-indicator" class="status-idle">Status: Ready</span>
+        </div>
+
+        <div class="pad-grid">
+            <div class="sound-pad" data-key="a" data-note="261.63" data-type="sine">
+                <kbd>A</kbd>
+                <span class="sound-name">Sub Bass</span>
+                <span class="loop-badge">Loop Off</span>
+            </div>
+            <div class="sound-pad" data-key="s" data-note="120.00" data-type="triangle">
+                <kbd>S</kbd>
+                <span class="sound-name">Kick Drum</span>
+                <span class="loop-badge">Loop Off</span>
+            </div>
+            <div class="sound-pad" data-key="d" data-note="329.63" data-type="sawtooth">
+                <kbd>D</kbd>
+                <span class="sound-name">Snare Clack</span>
+                <span class="loop-badge">Loop Off</span>
+            </div>
+            <div class="sound-pad" data-key="f" data-note="180.23" data-type="square">
+                <kbd>F</kbd>
+                <span class="sound-name">808 Synth</span>
+                <span class="loop-badge">Loop Off</span>
+            </div>
+            <div class="sound-pad" data-key="g" data-note="392.00" data-type="sine">
+                <kbd>G</kbd>
+                <span class="sound-name">High Bell</span>
+                <span class="loop-badge">Loop Off</span>
+            </div>
+            <div class="sound-pad" data-key="h" data-note="440.00" data-type="triangle">
+                <kbd>H</kbd>
+                <span class="sound-name">Chiptune</span>
+                <span class="loop-badge">Loop Off</span>
+            </div>
+            <div class="sound-pad" data-key="j" data-note="493.88" data-type="sawtooth">
+                <kbd>J</kbd>
+                <span class="sound-name">Laser Zap</span>
+                <span class="loop-badge">Loop Off</span>
+            </div>
+            <div class="sound-pad" data-key="k" data-note="523.25" data-type="square">
+                <kbd>K</kbd>
+                <span class="sound-name">Siren Rise</span>
+                <span class="loop-badge">Loop Off</span>
+            </div>
+        </div>
+
+        <div class="visualizer-container">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
